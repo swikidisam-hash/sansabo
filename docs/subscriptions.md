@@ -8,7 +8,7 @@
 | Prestataire de santé | 5 USD | 500 cents |
 | Hôpital / établissement | 20 USD | 2 000 cents |
 
-Les prix sont mensuels et fixes. SANSABO ne facture pas de frais d'inscription, d'activation, de mise en service ou de commission. Ne pas ajouter de frais cachés ni de majoration SANSABO.
+Les prix sont mensuels et fixes. Aucun frais d'inscription, d'activation, de mise en service, de commission ou de paiement ne sera ajouté au prix mensuel. Les éventuels frais du prestataire de paiement seront supportés par SANSABO et ne seront pas refacturés séparément à l'abonné. Ne pas ajouter de frais cachés ni de majoration.
 
 ## Architecture
 
