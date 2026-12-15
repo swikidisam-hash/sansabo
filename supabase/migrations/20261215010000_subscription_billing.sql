@@ -7,7 +7,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.subscription_plans (
   code text primary key check (code in ('user_monthly', 'provider_monthly', 'facility_monthly')),
   label text not null,
-  monthly_amount_cents integer not null check (monthly_amount_cents > 0),
+  monthly_amount_cents integer not null check (\n    (code = 'user_monthly' and monthly_amount_cents = 100) or\n    (code = 'provider_monthly' and monthly_amount_cents = 500) or\n    (code = 'facility_monthly' and monthly_amount_cents = 2000)\n  ),
   currency text not null default 'USD' check (currency = 'USD'),
   interval_unit text not null default 'month' check (interval_unit = 'month'),
   active boolean not null default true,
