@@ -1,4 +1,8 @@
 import { useMemo, useState } from 'react';
+import Onboarding from './components/Onboarding';
+import InteractionLayer from './components/InteractionLayer';
+import SubscriptionPlans from './components/SubscriptionPlans';
+import RewardJourney from './components/RewardJourney';
 import { adminMetrics, emergencyContacts, patientHistory, providerQueue, recentAlerts, serviceTiles, stats } from './data/mockData';
 
 type ViewKey = 'home' | 'patient' | 'provider' | 'admin';
@@ -30,12 +34,15 @@ const viewMeta: Record<ViewKey, { title: string; subtitle: string }> = {
 };
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ViewKey>('home');
+  const [activeView, setActiveView] = useState<ViewKey>(() => (localStorage.getItem('sansabo-account-role') as ViewKey) || 'home');
+  const [showOnboarding, setShowOnboarding] = useState(() => !localStorage.getItem('sansabo-onboarding-v1'));
 
   const currentMeta = useMemo(() => viewMeta[activeView], [activeView]);
 
   return (
     <div className="app-shell">
+      {showOnboarding && <Onboarding onComplete={(role) => { localStorage.setItem('sansabo-onboarding-v1', 'done'); localStorage.setItem('sansabo-account-role', role); setActiveView(role); setShowOnboarding(false); }} />}
+      <InteractionLayer />
       <header className="topbar">
         <div className="brand-block">
           <div className="brand-mark" aria-label="Logo SANSABO">
@@ -131,6 +138,8 @@ export default function App() {
 
         {activeView === 'home' && (
           <>
+            <RewardJourney />
+            <SubscriptionPlans />
             <section className="content-grid">
               <div className="services-panel panel-block">
                 <div className="panel-head">
@@ -236,7 +245,7 @@ export default function App() {
                 <div className="summary-row"><span>Allergies</span><strong>Pénicilline</strong></div>
                 <div className="summary-row"><span>Maladies chroniques</span><strong>Diabète de type 2</strong></div>
                 <div className="summary-row"><span>Vaccinations</span><strong>À jour</strong></div>
-                <div className="summary-row"><span>Contact d’urgence</span><strong>+243 812 000 111</strong></div>
+                <div className="summary-row"><span>Contact d’urgence</span><strong className="contact-label"><span className="icon-3d contact-icon" aria-hidden="true">☎</span>+243 812 000 111</strong></div>
               </div>
             </div>
 
@@ -259,7 +268,7 @@ export default function App() {
                 <h3>Contacts d’urgence</h3>
                 {emergencyContacts.map((contact) => (
                   <div key={contact.name} className="contact-item">
-                    <span>{contact.name}</span>
+                    <span className="contact-label"><span className="icon-3d contact-icon" aria-hidden="true">☎</span>{contact.name}</span>
                     <strong>{contact.phone}</strong>
                   </div>
                 ))}
@@ -339,6 +348,8 @@ export default function App() {
             </div>
           </section>
         )}
+
+        {activeView !== 'home' && <SubscriptionPlans />}
 
         <section className="architecture-section panel-block">
           <span className="eyebrow subtle">Architecture</span>

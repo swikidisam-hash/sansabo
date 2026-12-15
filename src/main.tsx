@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
+import './sansabo-experience.css';
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
