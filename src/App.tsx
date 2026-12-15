@@ -1,4 +1,8 @@
 import { useMemo, useState } from 'react';
+import Onboarding from './components/Onboarding';
+import InteractionLayer from './components/InteractionLayer';
+import SubscriptionPlans from './components/SubscriptionPlans';
+import RewardJourney from './components/RewardJourney';
 import { adminMetrics, emergencyContacts, patientHistory, providerQueue, recentAlerts, serviceTiles, stats } from './data/mockData';
 
 type ViewKey = 'home' | 'patient' | 'provider' | 'admin';
@@ -31,11 +35,14 @@ const viewMeta: Record<ViewKey, { title: string; subtitle: string }> = {
 
 export default function App() {
   const [activeView, setActiveView] = useState<ViewKey>('home');
+  const [showOnboarding, setShowOnboarding] = useState(() => !localStorage.getItem('sansabo-onboarding-v1'));
 
   const currentMeta = useMemo(() => viewMeta[activeView], [activeView]);
 
   return (
     <div className="app-shell">
+      {showOnboarding && <Onboarding onComplete={() => { localStorage.setItem("sansabo-onboarding-v1", "done"); setShowOnboarding(false); }} />}
+      <InteractionLayer />
       <header className="topbar">
         <div className="brand-block">
           <div className="brand-mark" aria-label="Logo SANSABO">
@@ -131,6 +138,8 @@ export default function App() {
 
         {activeView === 'home' && (
           <>
+            <RewardJourney />
+            <SubscriptionPlans />
             <section className="content-grid">
               <div className="services-panel panel-block">
                 <div className="panel-head">
@@ -259,7 +268,7 @@ export default function App() {
                 <h3>Contacts d’urgence</h3>
                 {emergencyContacts.map((contact) => (
                   <div key={contact.name} className="contact-item">
-                    <span>{contact.name}</span>
+                    <span className="contact-label"><span className="icon-3d contact-icon" aria-hidden="true">☎</span>{contact.name}</span>
                     <strong>{contact.phone}</strong>
                   </div>
                 ))}
