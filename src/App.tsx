@@ -34,14 +34,14 @@ const viewMeta: Record<ViewKey, { title: string; subtitle: string }> = {
 };
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ViewKey>('home');
+  const [activeView, setActiveView] = useState<ViewKey>(() => (localStorage.getItem('sansabo-account-role') as ViewKey) || 'home');
   const [showOnboarding, setShowOnboarding] = useState(() => !localStorage.getItem('sansabo-onboarding-v1'));
 
   const currentMeta = useMemo(() => viewMeta[activeView], [activeView]);
 
   return (
     <div className="app-shell">
-      {showOnboarding && <Onboarding onComplete={() => { localStorage.setItem("sansabo-onboarding-v1", "done"); setShowOnboarding(false); }} />}
+      {showOnboarding && <Onboarding onComplete={(role) => { localStorage.setItem('sansabo-onboarding-v1', 'done'); localStorage.setItem('sansabo-account-role', role); setActiveView(role); setShowOnboarding(false); }} />}
       <InteractionLayer />
       <header className="topbar">
         <div className="brand-block">
@@ -245,7 +245,7 @@ export default function App() {
                 <div className="summary-row"><span>Allergies</span><strong>Pénicilline</strong></div>
                 <div className="summary-row"><span>Maladies chroniques</span><strong>Diabète de type 2</strong></div>
                 <div className="summary-row"><span>Vaccinations</span><strong>À jour</strong></div>
-                <div className="summary-row"><span>Contact d’urgence</span><strong>+243 812 000 111</strong></div>
+                <div className="summary-row"><span>Contact d’urgence</span><strong className="contact-label"><span className="icon-3d contact-icon" aria-hidden="true">☎</span>+243 812 000 111</strong></div>
               </div>
             </div>
 
@@ -349,7 +349,7 @@ export default function App() {
           </section>
         )}
 
-        <section className="architecture-section panel-block">
+        {activeView !== 'home' && <SubscriptionPlans />}\n\n        <section className="architecture-section panel-block">
           <span className="eyebrow subtle">Architecture</span>
           <h2>Conçu pour un déploiement panafricain sûr et extensible</h2>
           <div className="architecture-grid">
