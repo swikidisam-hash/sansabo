@@ -349,7 +349,9 @@ export default function App() {
           </section>
         )}
 
-        {activeView !== 'home' && <SubscriptionPlans />}\n\n        <section className="architecture-section panel-block">
+        {activeView !== 'home' && <SubscriptionPlans />}
+
+        <section className="architecture-section panel-block">
           <span className="eyebrow subtle">Architecture</span>
           <h2>Conçu pour un déploiement panafricain sûr et extensible</h2>
           <div className="architecture-grid">
