@@ -8,7 +8,7 @@ export default function SubscriptionPlans() {
  ];
  return <section className="panel-block subscription-section" id="abonnements">
   <span className="eyebrow subtle">Tarification transparente</span><h2>Un abonnement mensuel. Aucun autre frais SANSABO.</h2>
-  <p className="subscription-intro">Tarifs fixes par type de compte : aucun frais d’inscription, d’activation, de mise en service ou de commission SANSABO. Le montant affiché est le montant mensuel à payer.</p>
+  <p className="subscription-intro">Tarifs fixes par type de compte : aucun frais d’inscription, d’activation, de mise en service, de commission ou de paiement supplémentaire ne sera ajouté au montant mensuel. Les éventuels frais du prestataire de paiement ne seront pas refacturés séparément à l’abonné.</p>
   <div className="subscription-grid">{plans.map(plan=><article className={plan.featured?'subscription-card featured':'subscription-card'} key={plan.role}>
    {plan.featured&&<span className="plan-ribbon">Professionnel</span>}<h3>{plan.role}</h3><div className="plan-price">{plan.price}<small>/ mois</small></div><ul>{plan.features.map(f=><li key={f}>{f}</li>)}</ul>
    <button className={plan.featured?'primary-sos':'secondary-button'} onClick={()=>setSelected(plan.role)}>Choisir ce forfait</button>
